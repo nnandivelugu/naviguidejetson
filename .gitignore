@@ -1,0 +1,43 @@
+# Models (large binary files)
+models/*.pt
+models/*.onnx
+models/*.engine
+!models/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Model files in root
+*.pt
+*.onnx
+*.engine
+
+# Debian packages
+*.deb
+
+# Lock files
+.~lock.*
+
+# Claude local settings
+.claude/settings.local.json

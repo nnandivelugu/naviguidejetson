@@ -1,0 +1,27 @@
+# NaviGuide Configuration
+# Optimized for Jetson Orin Nano (8GB, 67 TOPS)
+
+camera:
+  source: 0                # USB camera index (may shift after reconnect)
+  width: 640
+  height: 480
+  framerate: 30
+  use_csi: false           # Set true for CSI camera, false for USB
+
+detector:
+  # Model path: use .engine for TensorRT (fastest), or .pt for auto-export
+  # Download YOLO11n: yolo export model=yolo11n.pt format=engine half=True imgsz=640
+  model_path: "models/yolo11n.engine"
+  confidence_threshold: 0.4
+  iou_threshold: 0.45
+  img_size: 640
+
+prioritizer:
+  cooldown_seconds: 3.0       # Min seconds between re-announcing same object+direction
+  close_cooldown_seconds: 1.5 # Shorter cooldown for close/very close objects
+  max_announcements: 3        # Max objects announced per detection cycle
+
+audio:
+  speech_rate: 175        # Words per minute (higher = faster speech)
+  volume: 100             # 0-200
+  voice: "en"             # espeak voice (en, en-us, etc.)
